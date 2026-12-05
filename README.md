@@ -67,6 +67,7 @@ pip install -r requirements.txt
 - Числовые и категориальные колонки соединены через `ColumnTransformer`
 - Обученный Pipeline записан в `model.pkl`
 - Pipeline загружен из файла, прогноз на test получен без повторного обучения
+- Зависимости ноутбука записаны в `requirements.txt`
 
 Запуск: открыть `02_pipeline.ipynb` и выполнить ячейки сверху вниз
 
