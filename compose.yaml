@@ -1,0 +1,32 @@
+services:
+  train:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      KEY_ID: ${KEY_ID}
+      ACCESS_KEY: ${ACCESS_KEY}
+      S3_BUCKET: ${S3_BUCKET}
+      S3_KEY: ${S3_KEY}
+      S3_ENDPOINT: ${S3_ENDPOINT}
+      S3_REGION: ${S3_REGION}
+      MODEL_DIR: /app/artifacts
+    volumes:
+      - models:/app/artifacts
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_DIR: /app/artifacts
+    volumes:
+      - models:/app/artifacts
+    depends_on:
+      train:
+        condition: service_completed_successfully
+
+volumes:
+  models:
