@@ -1,0 +1,16 @@
+services:
+  train:
+    build: .
+    environment:
+      KEY_ID: ${KEY_ID}
+      ACCESS_KEY: ${ACCESS_KEY}
+      S3_BUCKET: ${S3_BUCKET}
+      S3_KEY: ${S3_KEY}
+      S3_ENDPOINT: ${S3_ENDPOINT}
+      S3_REGION: ${S3_REGION}
+      MODEL_DIR: /app/artifacts
+    volumes:
+      - models:/app/artifacts
+
+volumes:
+  models:
