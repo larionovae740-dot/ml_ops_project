@@ -60,3 +60,13 @@ pip install -r requirements.txt
 - Зависимости записаны в `requirements.txt`, имена ключей – в `.env.example`
 
 Запуск: открыть `01_training.ipynb` и выполнить ячейки сверху вниз
+
+### feature/pipeline
+
+- Предобработка и модель собраны в один `sklearn.pipeline.Pipeline`
+- Числовые и категориальные колонки соединены через `ColumnTransformer`
+- Обученный Pipeline записан в `model.pkl`
+- Pipeline загружен из файла, прогноз на test получен без повторного обучения
+- Зависимости ноутбука записаны в `requirements.txt`
+
+Запуск: открыть `02_pipeline.ipynb` и выполнить ячейки сверху вниз
