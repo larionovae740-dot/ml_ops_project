@@ -70,3 +70,19 @@ pip install -r requirements.txt
 - Зависимости ноутбука записаны в `requirements.txt`
 
 Запуск: открыть `02_pipeline.ipynb` и выполнить ячейки сверху вниз
+
+### feature/docker-batch
+
+- Обучение перенесено в `train.py`
+- В `Dockerfile` установлены Python и зависимости
+- В `compose.yaml` добавлен сервис `train`
+- `model.pkl` записывается в volume `models` (`/app/artifacts`)
+- Параметры S3 передаются через переменные окружения
+
+Запуск:
+
+```bash
+docker compose up --build train
+```
+
+Контейнер завершается после обучения. Успешный код выхода – 0
