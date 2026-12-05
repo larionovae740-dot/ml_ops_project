@@ -11,8 +11,11 @@
 02_pipeline.ipynb    Pipeline, сохранение и загрузка model.pkl
 train.py             то же обучение обычным скриптом
 Dockerfile           образ для обучения
-compose.yaml         сервис train
-requirements.txt     зависимости
+api.py               FastAPI, POST /predict
+Dockerfile.api       образ для API
+compose.yaml         сервисы train и api
+requirements.txt     зависимости обучения
+requirements-api.txt зависимости API
 .env.example         имена переменных окружения
 model.pkl            обученный Pipeline
 ```
@@ -86,3 +89,25 @@ docker compose up --build train
 ```
 
 Контейнер завершается после обучения. Успешный код выхода – 0
+
+### feature/docker-api
+
+- Приложение FastAPI записано в `api.py`
+- `POST /predict` принимает JSON с признаками обьявления и возвращает предсказание цены
+- Для API собран отдельный `Dockerfile.api`
+- Сервис `api` подключен к тому же volume `models` и читает готовый Pipeline при старте
+- В `compose.yaml` для `api` проброшен порт 8000 и задан `depends_on` с `condition: service_completed_successfully`
+
+Запуск:
+
+```bash
+docker compose up --build
+```
+
+Сначала завершается обучение, затем поднимается API. Пример запроса:
+
+```bash
+curl -X POST http://localhost:8000/predict \
+  -H "Content-Type: application/json" \
+  -d '{"latitude":51.51412,"longitude":-0.17681,"accommodates":5,"bathrooms":1,"bedrooms":3,"beds":3,"minimum_nights":2,"neighbourhood_cleansed":"Westminster","property_type":"Entire rental unit","room_type":"Entire home/apt"}'
+```

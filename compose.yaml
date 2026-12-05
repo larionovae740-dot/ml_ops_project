@@ -1,6 +1,8 @@
 services:
   train:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
     environment:
       KEY_ID: ${KEY_ID}
       ACCESS_KEY: ${ACCESS_KEY}
@@ -11,6 +13,20 @@ services:
       MODEL_DIR: /app/artifacts
     volumes:
       - models:/app/artifacts
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_DIR: /app/artifacts
+    volumes:
+      - models:/app/artifacts
+    depends_on:
+      train:
+        condition: service_completed_successfully
 
 volumes:
   models:
