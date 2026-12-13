@@ -15,8 +15,10 @@ api.py               FastAPI, POST /predict
 Dockerfile.api       образ для API
 compose.yaml         сервисы train и api
 03_mlflow.ipynb      два запуска MLflow и сравнение метрик
+tests/               pytest без S3 и Docker
 requirements.txt     зависимости обучения и mlflow
 requirements-api.txt зависимости API
+requirements-dev.txt pytest и httpx
 .env.example         имена переменных окружения
 model.pkl            обученный Pipeline
 ```
@@ -41,7 +43,7 @@ model.pkl            обученный Pipeline
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt -r requirements-api.txt -r requirements-dev.txt
 ```
 
 ## Ветки
@@ -121,3 +123,17 @@ curl -X POST http://localhost:8000/predict \
 - Сравнение выведено через `mlflow.search_runs()`
 
 Запуск: открыть `03_mlflow.ipynb` и выполнить ячейки сверху вниз. Отдельный сервер MLflow не нужен. Запуски пишутся в локальный `mlflow.db`, файл в git не коммитится
+
+### feature/tests
+
+- Добавлены `pytest` и каталог `tests/`
+- Проверены чтение CSV и подготовка небольшой таблицы
+- Проверены преобразования Pipeline и число предсказаний
+- Проверены сохранение и загрузка Pipeline: прогнозы совпадают
+- `POST /predict` проверен через FastAPI `TestClient`
+
+Запуск:
+
+```bash
+pytest
+```

@@ -1,17 +1,20 @@
 """Загрузка готового Pipeline и прогноз цены по JSON.
 
-Модель читается из MODEL_DIR/model.pkl при старте. Обучение здесь не выполняется
+Модель читается из MODEL_DIR/model.pkl при старте приложения. Обучение здесь не выполняется
 """
 
 import os
 import pickle
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 import pandas as pd
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from pydantic import BaseModel
 
-MODEL_PATH = Path(os.getenv("MODEL_DIR", "/app/artifacts")) / "model.pkl"
+
+def model_path():
+    return Path(os.getenv("MODEL_DIR", "/app/artifacts")) / "model.pkl"
 
 
 class Listing(BaseModel):
@@ -28,16 +31,21 @@ class Listing(BaseModel):
 
 
 def load_model():
-    with MODEL_PATH.open("rb") as file:
+    with model_path().open("rb") as file:
         return pickle.load(file)
 
 
-app = FastAPI()
-model = load_model()
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    app.state.model = load_model()
+    yield
+
+
+app = FastAPI(lifespan=lifespan)
 
 
 @app.post("/predict")
-def predict(listing: Listing):
+def predict(listing: Listing, request: Request):
     frame = pd.DataFrame([listing.model_dump()])
-    price = float(model.predict(frame)[0])
+    price = float(request.app.state.model.predict(frame)[0])
     return {"prediction": round(price, 2)}
