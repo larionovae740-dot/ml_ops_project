@@ -14,7 +14,8 @@ Dockerfile           образ для обучения
 api.py               FastAPI, POST /predict
 Dockerfile.api       образ для API
 compose.yaml         сервисы train и api
-requirements.txt     зависимости обучения
+03_mlflow.ipynb      два запуска MLflow и сравнение метрик
+requirements.txt     зависимости обучения и mlflow
 requirements-api.txt зависимости API
 .env.example         имена переменных окружения
 model.pkl            обученный Pipeline
@@ -111,3 +112,12 @@ curl -X POST http://localhost:8000/predict \
   -H "Content-Type: application/json" \
   -d '{"latitude":51.51412,"longitude":-0.17681,"accommodates":5,"bathrooms":1,"bedrooms":3,"beds":3,"minimum_nights":2,"neighbourhood_cleansed":"Westminster","property_type":"Entire rental unit","room_type":"Entire home/apt"}'
 ```
+
+### feature/mlflow
+
+- Обучение Pipeline из `train.py` подключено к MLflow в `03_mlflow.ipynb`
+- В каждый запуск записаны гиперпараметр `alpha`, метрики test и сам Pipeline
+- Выполнены два запуска с `alpha` 1.0 и 10.0
+- Сравнение выведено через `mlflow.search_runs()`
+
+Запуск: открыть `03_mlflow.ipynb` и выполнить ячейки сверху вниз. Отдельный сервер MLflow не нужен. Запуски пишутся в локальный `mlflow.db`, файл в git не коммитится

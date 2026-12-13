@@ -62,7 +62,18 @@ def read_s3_csv():
     return pd.read_csv(response["Body"])
 
 
-def build_pipeline():
+def prepare_frame(frame):
+    """Отделить признаки от цены и убрать идентификатор со срезом."""
+    features = frame.drop(columns=["listing_id", "snapshot_date", TARGET])
+    target = frame[TARGET]
+    return features, target
+
+
+def split_train_test(features, target):
+    return train_test_split(features, target, test_size=0.2, random_state=42)
+
+
+def build_pipeline(alpha=1.0):
     numeric_pipeline = Pipeline([
         ("fill", SimpleImputer(strategy="median")),
         ("scale", StandardScaler()),
@@ -77,8 +88,16 @@ def build_pipeline():
     ])
     return Pipeline([
         ("prepare", preprocessor),
-        ("model", Ridge(alpha=1.0)),
+        ("model", Ridge(alpha=alpha)),
     ])
+
+
+def regression_metrics(y_true, predictions):
+    return {
+        "mae": float(mean_absolute_error(y_true, predictions)),
+        "rmse": float(root_mean_squared_error(y_true, predictions)),
+        "r2": float(r2_score(y_true, predictions)),
+    }
 
 
 def main():
@@ -86,20 +105,17 @@ def main():
     for name in REQUIRED_ENV:
         require_env(name)
 
-    frame = read_s3_csv()
-    features = frame.drop(columns=["listing_id", "snapshot_date", TARGET])
-    target = frame[TARGET]
-    X_train, X_test, y_train, y_test = train_test_split(
-        features, target, test_size=0.2, random_state=42
-    )
+    features, target = prepare_frame(read_s3_csv())
+    X_train, X_test, y_train, y_test = split_train_test(features, target)
 
     pipeline = build_pipeline()
     pipeline.fit(X_train, y_train)
     predictions = pipeline.predict(X_test)
+    metrics = regression_metrics(y_test, predictions)
 
-    print(f"Test MAE:  {mean_absolute_error(y_test, predictions):.2f}")
-    print(f"Test RMSE: {root_mean_squared_error(y_test, predictions):.2f}")
-    print(f"Test R2:   {r2_score(y_test, predictions):.3f}")
+    print(f"Test MAE:  {metrics['mae']:.2f}")
+    print(f"Test RMSE: {metrics['rmse']:.2f}")
+    print(f"Test R2:   {metrics['r2']:.3f}")
 
     model_dir = Path(os.getenv("MODEL_DIR", "artifacts"))
     model_dir.mkdir(parents=True, exist_ok=True)
