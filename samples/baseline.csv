@@ -1,0 +1,81 @@
+latitude,longitude,accommodates,bathrooms,bedrooms,beds,minimum_nights,neighbourhood_cleansed,property_type,room_type,prediction
+51.52382336768259,-0.05797409423619407,6.0,1.5,3.0,3.0,1.0,Camden,Entire condo,Private room,393.17
+51.542864725740046,-0.1045093721298277,5.0,1.5,2.0,3.0,1.0,Wandsworth,Entire rental unit,Entire home/apt,376.07
+51.52321748304733,-0.2504679385948081,5.0,1.0,1.0,1.0,2.0,Westminster,Entire rental unit,Entire home/apt,281.38
+51.457873710735825,-0.215613046408256,4.0,2.0,1.0,1.0,2.0,Wandsworth,Entire condo,Private room,147.97
+51.54621423466692,-0.04929687707301957,4.0,1.0,2.0,3.0,2.0,Westminster,Entire condo,Entire home/apt,461.56
+51.52785498289456,-0.06561879860657227,3.0,2.0,1.0,4.0,1.0,Hackney,Entire rental unit,Private room,111.51
+51.488521870585586,-0.1712194692726791,2.0,1.0,3.0,4.0,1.0,Croydon,Entire condo,Private room,133.94
+51.53324472416785,-0.12008390372538245,3.0,1.5,1.0,4.0,3.0,Westminster,Entire rental unit,Entire home/apt,338.5
+51.52458289584744,-0.0843541156979051,5.0,1.0,2.0,2.0,1.0,Camden,Entire condo,Private room,272.4
+51.52176529986622,-0.08252765313221776,7.0,1.0,1.0,4.0,1.0,Croydon,Private room in home,Private room,180.82
+51.51113688965263,-0.04990062431085199,7.0,1.5,3.0,1.0,2.0,Camden,Entire rental unit,Private room,416.89
+51.531868519464496,-0.09948114982227503,2.0,2.0,3.0,3.0,1.0,Croydon,Private room in home,Private room,267.09
+51.48054183651993,-0.12758626711747986,1.0,2.0,2.0,3.0,1.0,Westminster,Entire rental unit,Private room,293.1
+51.50348360208027,-0.14070784518302765,7.0,1.0,2.0,3.0,1.0,Hackney,Private room in home,Entire home/apt,225.68
+51.4907152274928,-0.0355405759573399,5.0,1.5,1.0,4.0,2.0,Wandsworth,Private room in home,Entire home/apt,329.84
+51.533953848505384,-0.300068342006283,6.0,1.0,2.0,1.0,2.0,Camden,Entire condo,Entire home/apt,236.35
+51.511588884299265,-0.13109242600730697,6.0,2.0,2.0,4.0,7.0,Croydon,Entire condo,Entire home/apt,308.26
+51.4983017299614,-0.11735999168127519,3.0,2.0,1.0,1.0,3.0,Hackney,Entire rental unit,Private room,80.11
+51.478723661505725,-0.23402791686961502,7.0,1.5,1.0,2.0,2.0,Wandsworth,Entire condo,Entire home/apt,245.2
+51.499712310375244,-0.09337491094895627,5.0,1.5,2.0,1.0,7.0,Camden,Private room in home,Entire home/apt,356.41
+51.51032568722073,-0.1721024809954715,5.0,1.5,3.0,1.0,1.0,Westminster,Private room in home,Entire home/apt,490.09
+51.49897588378802,-0.05100441629474025,3.0,2.0,3.0,4.0,2.0,Camden,Entire rental unit,Private room,339.09
+51.56176255257593,-0.13004736672274617,3.0,1.0,1.0,2.0,1.0,Wandsworth,Private room in home,Entire home/apt,254.47
+51.55026897261223,-0.06646774073684376,3.0,1.5,1.0,3.0,2.0,Croydon,Entire rental unit,Entire home/apt,226.85
+51.40155350084136,-0.02249251158630213,5.0,2.0,1.0,4.0,2.0,Westminster,Entire condo,Private room,332.05
+51.434439470161294,-0.08936563338292221,4.0,1.5,2.0,4.0,7.0,Croydon,Entire rental unit,Entire home/apt,221.31
+51.50300911631779,-0.19005769147382764,1.0,1.5,1.0,1.0,2.0,Wandsworth,Entire condo,Entire home/apt,176.45
+51.493112383536946,-0.24114549053637108,1.0,1.0,1.0,2.0,3.0,Westminster,Entire condo,Private room,118.36
+51.51854571989994,0.020270729401309823,2.0,2.0,2.0,4.0,7.0,Camden,Private room in home,Entire home/apt,389.01
+51.5186928772409,-0.12890337545500155,4.0,1.0,1.0,4.0,1.0,Wandsworth,Entire condo,Private room,162.62
+51.59471355020204,-0.17508519581074572,5.0,1.5,1.0,2.0,3.0,Westminster,Private room in home,Private room,322.57
+51.4655191694923,-0.108459432955134,7.0,2.0,1.0,1.0,7.0,Hackney,Entire condo,Entire home/apt,222.19
+51.49489579971492,-0.13531290643861194,6.0,1.5,2.0,3.0,2.0,Croydon,Entire condo,Private room,207.76
+51.59171086429969,-0.05182861886298498,2.0,1.5,2.0,1.0,7.0,Wandsworth,Entire rental unit,Entire home/apt,384.38
+51.535868119848075,-0.11728574540503198,4.0,1.5,1.0,4.0,7.0,Wandsworth,Private room in home,Private room,201.86
+51.53652253489505,-0.11890003331052644,6.0,1.0,2.0,2.0,1.0,Camden,Entire condo,Private room,275.83
+51.4894397451325,-0.17716637768263713,7.0,1.0,3.0,2.0,1.0,Camden,Private room in home,Entire home/apt,372.04
+51.44407699316577,-0.08243455210020052,4.0,2.0,3.0,3.0,3.0,Wandsworth,Private room in home,Entire home/apt,415.84
+51.51669858976891,-0.20270933778839859,6.0,2.0,1.0,2.0,2.0,Hackney,Private room in home,Private room,95.88
+51.51436056351286,-0.06672884481888262,2.0,1.0,1.0,3.0,1.0,Wandsworth,Private room in home,Entire home/apt,244.12
+51.46090591783022,0.0019150010392105512,4.0,2.0,2.0,4.0,7.0,Westminster,Private room in home,Entire home/apt,493.85
+51.48267093352877,-0.24197488304793213,7.0,1.5,1.0,2.0,1.0,Wandsworth,Entire condo,Private room,169.47
+51.50711825281091,-0.3172983385081054,3.0,2.0,2.0,2.0,1.0,Croydon,Entire rental unit,Entire home/apt,140.37
+51.472209935077565,-0.07064969958765444,1.0,1.0,3.0,2.0,2.0,Westminster,Entire rental unit,Entire home/apt,413.9
+51.50606920128591,0.08383182523865011,6.0,2.0,3.0,4.0,2.0,Hackney,Private room in home,Private room,390.31
+51.51381932109878,-0.20007398790975148,3.0,2.0,1.0,3.0,3.0,Croydon,Private room in home,Private room,81.79
+51.511423449482216,-0.22005566070415905,4.0,2.0,1.0,2.0,2.0,Hackney,Private room in home,Private room,42.85
+51.48974833366743,-0.0728824852975621,7.0,1.0,1.0,4.0,2.0,Camden,Entire rental unit,Private room,215.34
+51.53374992287143,-0.18725772720466463,3.0,1.5,2.0,2.0,2.0,Camden,Entire condo,Entire home/apt,271.7
+51.54564667817129,-0.1604820387149389,2.0,1.0,3.0,2.0,3.0,Hackney,Private room in home,Private room,132.33
+51.522833932182664,-0.14784939733470223,2.0,1.0,3.0,4.0,7.0,Wandsworth,Private room in home,Private room,236.34
+51.477270790904385,-0.07743983309665611,6.0,1.0,3.0,4.0,1.0,Camden,Private room in home,Private room,323.53
+51.539266091351415,-0.1524241889114495,2.0,1.5,3.0,3.0,2.0,Hackney,Entire condo,Private room,154.12
+51.48994239926132,-0.09776937279358718,5.0,1.0,2.0,1.0,7.0,Westminster,Entire rental unit,Private room,347.06
+51.54516642473152,-0.134122660711486,2.0,2.0,3.0,3.0,7.0,Westminster,Entire rental unit,Private room,399.74
+51.4671285033249,-0.18757368829212825,6.0,1.0,1.0,2.0,2.0,Croydon,Entire rental unit,Private room,67.97
+51.54657868812515,-0.14558610061945768,6.0,1.5,1.0,4.0,7.0,Westminster,Entire condo,Entire home/apt,389.5
+51.509197461815376,-0.1960319732134335,5.0,1.5,2.0,3.0,7.0,Hackney,Private room in home,Entire home/apt,174.52
+51.46005004438662,-0.11947880113042009,3.0,1.0,2.0,3.0,2.0,Croydon,Entire rental unit,Entire home/apt,180.85
+51.497444021121325,-0.20990929820525092,3.0,1.5,2.0,3.0,3.0,Camden,Private room in home,Private room,157.96
+51.51216409115086,-0.20743154954361945,7.0,2.0,2.0,2.0,3.0,Hackney,Entire rental unit,Entire home/apt,237.93
+51.52091165356658,-0.0034430547755795547,6.0,2.0,3.0,2.0,2.0,Wandsworth,Entire condo,Private room,479.03
+51.47071247500236,-0.1242547376244273,3.0,1.0,2.0,3.0,1.0,Wandsworth,Entire rental unit,Private room,184.64
+51.46570507811339,-0.12431216203776344,1.0,2.0,2.0,2.0,1.0,Croydon,Private room in home,Private room,139.19
+51.51798338131388,-0.07907708640659047,1.0,1.0,2.0,4.0,2.0,Hackney,Entire rental unit,Private room,66.33
+51.491330015324806,-0.1536685602039097,4.0,2.0,1.0,4.0,2.0,Camden,Private room in home,Private room,168.72
+51.51942022446921,-0.13828282939825265,4.0,1.5,3.0,2.0,3.0,Westminster,Entire condo,Entire home/apt,486.46
+51.540380780899135,-0.08598810117344728,3.0,2.0,3.0,3.0,2.0,Wandsworth,Entire condo,Private room,370.68
+51.44404850534596,-0.09740673262044787,7.0,1.5,1.0,1.0,2.0,Croydon,Entire rental unit,Private room,167.84
+51.5201755246607,-0.21274373815459438,4.0,2.0,2.0,3.0,3.0,Croydon,Entire rental unit,Entire home/apt,225.62
+51.55898587870143,-0.05333259226642705,6.0,1.5,3.0,1.0,3.0,Croydon,Entire rental unit,Entire home/apt,438.42
+51.49809892622518,-0.16723479546312345,1.0,2.0,1.0,1.0,2.0,Camden,Entire rental unit,Entire home/apt,190.56
+51.477567416670496,-0.20448631602513487,3.0,2.0,1.0,1.0,1.0,Hackney,Entire rental unit,Private room,20.0
+51.54008975308718,-0.19203800559992412,2.0,1.0,1.0,1.0,1.0,Camden,Private room in home,Entire home/apt,170.97
+51.520137860648326,-0.15124362754842582,2.0,1.0,3.0,4.0,3.0,Westminster,Private room in home,Entire home/apt,400.5
+51.5458353228311,0.010184020369845389,4.0,1.0,2.0,1.0,7.0,Wandsworth,Entire rental unit,Private room,337.89
+51.496191371597945,-0.21404287239366243,1.0,1.5,3.0,4.0,3.0,Hackney,Entire condo,Private room,63.91
+51.45072726905111,-0.10719392859725274,3.0,1.5,1.0,1.0,1.0,Wandsworth,Private room in home,Entire home/apt,244.41
+51.50559956941155,-0.2910259486472462,5.0,1.0,3.0,3.0,1.0,Wandsworth,Entire condo,Entire home/apt,278.18
+51.49216687387955,-0.12012535465161575,6.0,1.0,2.0,4.0,7.0,Hackney,Private room in home,Entire home/apt,199.99

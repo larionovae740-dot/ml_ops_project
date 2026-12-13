@@ -20,6 +20,9 @@ tests/               pytest без S3 и Docker
 requirements.txt     зависимости обучения и mlflow
 requirements-api.txt зависимости API
 requirements-dev.txt pytest и httpx
+app.py               Streamlit-разбор CSV с предсказаниями
+requirements-app.txt streamlit
+samples/             CSV с колонкой prediction для проверки приложения
 .env.example         имена переменных окружения
 model.pkl            обученный Pipeline
 ```
@@ -145,3 +148,18 @@ pytest
 - Workflow запускается на `push` и `pull_request`
 - Ставятся Python 3.13 и зависимости, затем выполняется `pytest`
 - Секреты S3, Docker и сервер MLflow для CI не используются
+
+### feature/streamlit
+
+- Локальное приложение записано в `app.py`
+- Загружается CSV с колонкой `prediction`
+- Показаны число объектов, статистики и две визуализации распределения
+- Базовая и новая выборки сравниваются по распределению предсказаний
+- Примеры файлов лежат в `samples/baseline.csv` и `samples/new.csv`
+
+Запуск:
+
+```bash
+pip install -r requirements-app.txt
+streamlit run app.py
+```
