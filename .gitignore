@@ -35,6 +35,7 @@ pip-log.txt
 data/
 datasets/
 *.csv
+!samples/*.csv
 *.tsv
 *.parquet
 *.feather
