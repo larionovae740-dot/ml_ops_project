@@ -16,6 +16,7 @@ Dockerfile.api       образ для API
 compose.yaml         сервисы train и api
 03_mlflow.ipynb      два запуска MLflow и сравнение метрик
 tests/               pytest без S3 и Docker
+.github/workflows/tests.yml  CI
 requirements.txt     зависимости обучения и mlflow
 requirements-api.txt зависимости API
 requirements-dev.txt pytest и httpx
@@ -137,3 +138,10 @@ curl -X POST http://localhost:8000/predict \
 ```bash
 pytest
 ```
+
+### feature/ci
+
+- Добавлен `.github/workflows/tests.yml`
+- Workflow запускается на `push` и `pull_request`
+- Ставятся Python 3.13 и зависимости, затем выполняется `pytest`
+- Секреты S3, Docker и сервер MLflow для CI не используются
